@@ -112,7 +112,7 @@ Add the `stamphog` label only when:
 - No CI check is red.
 - The label exists.
 - The pull request lacks the label.
-- Stamphog has not approved already.
+- The pull request has no approving review yet, from Stamphog or a person. One approval is enough.
 - A human did not remove the label earlier.
 
 Do not wait for Stamphog approval. Handle any new threads in the next pass.
