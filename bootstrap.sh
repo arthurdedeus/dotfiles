@@ -22,6 +22,10 @@ SYMLINKS=(
   "claude/agents:$HOME/.claude/agents"
   "claude/plans:$HOME/.claude/plans"
 
+  # shared skills
+  "skills/build-it:$HOME/.agents/skills/build-it"
+  "skills/build-it:$HOME/.gemini/config/skills/build-it"
+
   # zed
   "zed/settings.json:$HOME/.config/zed/settings.json"
 
