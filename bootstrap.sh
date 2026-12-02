@@ -17,7 +17,7 @@ SYMLINKS=(
   "claude/CLAUDE.md:$HOME/.claude/CLAUDE.md"
   "claude/AGENTS.md:$HOME/.pi/agent/AGENTS.md"
   "claude/settings.json:$HOME/.claude/settings.json"
-  "claude/skills:$HOME/.claude/skills"
+  "skills:$HOME/.claude/skills"
   "claude/knowledge:$HOME/.claude/knowledge"
   "claude/agents:$HOME/.claude/agents"
   "claude/plans:$HOME/.claude/plans"
@@ -25,6 +25,12 @@ SYMLINKS=(
   # shared skills
   "skills/build-it:$HOME/.agents/skills/build-it"
   "skills/build-it:$HOME/.gemini/config/skills/build-it"
+  "skills/check-thread:$HOME/.agents/skills/check-thread"
+  "skills/check-thread:$HOME/.codex/skills/check-thread"
+  "skills/check-thread:$HOME/.gemini/skills/check-thread"
+  "skills/check-thread:$HOME/.cursor/skills/check-thread"
+  "skills/check-thread:$HOME/.copilot/skills/check-thread"
+  "skills/check-thread:$HOME/.config/opencode/skills/check-thread"
 
   # zed
   "zed/settings.json:$HOME/.config/zed/settings.json"
@@ -58,7 +64,12 @@ link_file() {
     if [ -z "$action" ]; then
       warn "$dst already exists"
       printf "  [s]kip, [o]verwrite, [b]ackup, [S]kip all, [O]verwrite all, [B]ackup all? "
-      read -r action </dev/tty
+      if [ -t 0 ]; then
+        read -r action </dev/tty
+      else
+        action="B"
+        printf "B (no terminal)\n"
+      fi
     fi
     case "$action" in
       o|O) [ "$action" = "O" ] && export LINK_ACTION="o"; rm -rf "$dst" ;;
@@ -73,10 +84,21 @@ link_file() {
 }
 
 # ── 1. Homebrew ──────────────────────────────────────────────────────────────
-if ! command -v brew &>/dev/null; then
+load_brew() {
+  local brew_bin
+  for brew_bin in /opt/homebrew/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
+    if [ -x "$brew_bin" ]; then
+      eval "$("$brew_bin" shellenv)"
+      return 0
+    fi
+  done
+  return 1
+}
+
+if ! command -v brew &>/dev/null && ! load_brew; then
   info "Installing Homebrew…"
-  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-  eval "$(/opt/homebrew/bin/brew shellenv)"
+  NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  load_brew
 else
   ok "Homebrew already installed"
 fi
