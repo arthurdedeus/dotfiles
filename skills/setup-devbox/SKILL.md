@@ -35,7 +35,9 @@ An expired Coder session needs user authentication. Do not loop on authenticatio
 
 ## 3. Start without the default app profile
 
-Start or create the box without launching every configured process:
+For a Customer analytics feature, clone `ca-golden` with `setting-up-customer-analytics-devbox` instead of creating a box. The clone already has the demo data, accounts, and flags, so skip sections 6 to 8. Still disable unrelated gates as section 8 describes, and refresh flag caches as section 9 describes.
+
+Otherwise, start or create the box without launching every configured process:
 
 ```bash
 bin/hogli devbox:start -n <label> --no-start-app
