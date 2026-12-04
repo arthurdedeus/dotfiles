@@ -31,6 +31,18 @@ SYMLINKS=(
   "skills/check-thread:$HOME/.cursor/skills/check-thread"
   "skills/check-thread:$HOME/.copilot/skills/check-thread"
   "skills/check-thread:$HOME/.config/opencode/skills/check-thread"
+  "skills/write-words-good:$HOME/.agents/skills/write-words-good"
+  "skills/write-words-good:$HOME/.codex/skills/write-words-good"
+  "skills/write-words-good:$HOME/.gemini/skills/write-words-good"
+  "skills/write-words-good:$HOME/.cursor/skills/write-words-good"
+  "skills/write-words-good:$HOME/.copilot/skills/write-words-good"
+  "skills/write-words-good:$HOME/.config/opencode/skills/write-words-good"
+  "skills/posthog-html-deck:$HOME/.agents/skills/posthog-html-deck"
+  "skills/posthog-html-deck:$HOME/.codex/skills/posthog-html-deck"
+  "skills/posthog-html-deck:$HOME/.gemini/skills/posthog-html-deck"
+  "skills/posthog-html-deck:$HOME/.cursor/skills/posthog-html-deck"
+  "skills/posthog-html-deck:$HOME/.copilot/skills/posthog-html-deck"
+  "skills/posthog-html-deck:$HOME/.config/opencode/skills/posthog-html-deck"
 
   # zed
   "zed/settings.json:$HOME/.config/zed/settings.json"
