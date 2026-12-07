@@ -9,6 +9,15 @@
     },
     "show-me": {
       "repo": "humanlayer/skills"
+    },
+    "grill-with-docs": {
+      "repo": "mattpocock/skills"
+    },
+    "domain-modeling": {
+      "repo": "mattpocock/skills"
+    },
+    "grilling": {
+      "repo": "mattpocock/skills"
     }
   }
 }
