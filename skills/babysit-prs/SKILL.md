@@ -15,7 +15,7 @@ Use `orwell-writing` for comments and user-facing summaries.
 Report **merge-ready** only when:
 
 - Every required CI check is green.
-- Every review thread is resolved.
+- Every review thread is resolved, including outdated threads.
 - The branch is conflict-free and current with its base.
 
 Report **deferred-to-user** when unresolved work needs a human decision.
@@ -61,7 +61,7 @@ Refresh the head SHA after any update.
 
 Use `launch-subagents` to start two read-only Terra agents at the same time. Give both agents the exact repository path, pull request number, and head SHA.
 
-- **Review agent:** read GraphQL `reviewThreads` and classify every unresolved, current thread.
+- **Review agent:** read GraphQL `reviewThreads` and classify every unresolved thread, including outdated threads.
 - **CI agent:** read checks, investigate failed required checks, and classify likely flakes versus genuine failures.
 - Tell both agents not to edit files, change Git state, post comments, resolve threads, rerun checks, or push.
 - After both finish, refresh the head SHA. If it changed, discard both reports and inspect the new SHA again.
@@ -72,9 +72,11 @@ If subagents cannot run, perform both inspections sequentially before making cha
 
 Use the review inspection report, then refresh each thread through GraphQL `reviewThreads` before acting. REST review comments do not expose resolution state.
 
-Skip resolved and outdated threads.
+Skip resolved threads.
 
-For each open thread:
+For each outdated thread, check the current code. If later commits address the concern or make it irrelevant, reply with the fix SHA or a short reason, then resolve it. An outdated marker alone does not prove the concern is addressed.
+
+For each remaining open thread, including outdated findings that still apply:
 
 - **Clear bot finding:** fix it, verify it, reply with the fix SHA, then resolve.
 - **Wrong or out of scope bot finding:** post a short reason, then resolve.
