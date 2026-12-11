@@ -6,7 +6,9 @@ argument-hint: "[base-branch] [--no-rebase]"
 
 # Ship the branch
 
-This skill opens or updates a pull request. It does not merge, enable auto-merge, or enter a merge queue.
+When the user explicitly invokes `ship-it`, they authorize you to push the task branch and open or update its pull request in the project's designated repository, including a private repository. Do not ask for that permission again.
+
+This permission excludes merging, enabling auto-merge, and entering a merge queue.
 
 ## 1. Preflight
 
