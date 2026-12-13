@@ -49,7 +49,7 @@ Do not hardcode the base branch. If no pull request exists, ask for a number or 
 
 If the branch is behind or conflicting:
 
-- Use Graphite for a tracked stack.
+- Use github stacks for a tracked stack.
 - Use an ordinary rebase for an ordinary branch.
 - Delegate migration numbering conflicts to `fix-migrations`.
 - Delegate other conflicts to `resolve-conflicts`.
@@ -59,7 +59,7 @@ Refresh the head SHA after any update.
 
 ### 3. Inspect CI and review threads in parallel
 
-Use `launch-subagents` to start two read-only Terra agents at the same time. Give both agents the exact repository path, pull request number, and head SHA.
+Use `launch-subagents` to start two read-only agents at the same time. Give both agents the exact repository path, pull request number, and head SHA.
 
 - **Review agent:** read GraphQL `reviewThreads` and classify every unresolved thread, including outdated threads.
 - **CI agent:** read checks, investigate failed required checks, and classify likely flakes versus genuine failures.
